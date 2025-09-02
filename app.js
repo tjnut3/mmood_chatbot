@@ -45,6 +45,11 @@
   if (botLogoInput) botLogoInput.value = state.botLogo || '';
   if (botLogoLocalInput) botLogoLocalInput.value = state.botLogoLocal || '';
 
+  // Set the required userId and persist it
+  state.userId = '68b27398b5c2965ec1a99993';
+  saveState();
+  if (userIdInput) userIdInput.value = state.userId;
+
   // Initial greeting
   if (state.messages.length === 0) {
     pushBot({
