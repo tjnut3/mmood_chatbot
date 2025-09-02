@@ -15,7 +15,7 @@
 
   // --- Config & State ---
   const STORAGE_KEY = 'mmood_chatbot';
-  const DEFAULT_API_BASE = 'http://localhost:5000'; // your API server
+  const DEFAULT_API_BASE = 'https://tjnut3.github.io/mmood_chatbot/'; // your API server
   const state = loadState();
 
   // If URL has ?api= override
