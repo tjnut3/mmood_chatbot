@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MMood Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">🤖</span>
+          <div class="titles">
+            <h1>MMood Chatbot</h1>
+            <div class="subtitle">ผู้ช่วยคุยโต้ตอบแบบเรียลไทม์</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="clearBtn" class="ghost" title="ล้างประวัติแชต">ล้างแชต</button>
+          <button id="settingsBtn" class="ghost" title="ตั้งค่า API">ตั้งค่า</button>
+        </div>
+      </header>
+
+      <main class="chat-card" aria-label="หน้าต่างแชต">
+        <div id="chatThread" class="chat-thread" aria-live="polite"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <textarea
+            id="messageInput"
+            class="input"
+            placeholder="พิมพ์ข้อความของคุณ แล้วกด Enter เพื่อส่ง (Shift+Enter ขึ้นบรรทัดใหม่)"
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <button id="sendBtn" type="submit" class="send" aria-label="ส่งข้อความ">➤</button>
+        </form>
+      </main>
+
+      <!-- Simple settings dialog -->
+      <dialog id="settingsDialog" class="dialog">
+        <form method="dialog">
+          <h3>ตั้งค่า API</h3>
+          <label>
+            Base URL (ปล่อยว่างถ้าใช้โดเมนเดียวกัน)
+            <input id="apiBaseInput" type="url" placeholder="เช่น http://localhost:3000" />
+          </label>
+          <label>
+            User ID (ปล่อยว่างเพื่อใช้ค่าที่บันทึกไว้/สุ่ม)
+            <input id="userIdInput" type="text" placeholder="เช่น 68b27398b5c2965ec1a99993" />
+          </label>
+          <label>
+            Chatbot Logo URL (ใส่ URL ของรูป เช่น https://example.com/logo.png)
+            <input id="botLogoInput" type="url" placeholder="https://.../logo.png" />
+          </label>
+          <label>
+            Local logo filename (วางไฟล์ไว้ในโฟลเดอร์เดียวกับไฟล์นี้ แล้วใส่ชื่อไฟล์ เช่น logo.png)
+            <input id="botLogoLocalInput" type="text" placeholder="logo.png" />
+          </label>
+          <div class="dialog-actions">
+            <button value="cancel" class="ghost">ยกเลิก</button>
+            <button id="saveSettingsBtn" value="default" class="primary">บันทึก</button>
+          </div>
+          <p class="hint">คุณยังสามารถตั้งผ่านพารามิเตอร์ ?api= และ ?userId= ได้ เช่น index.html?api=http://localhost:5000&userId=demo-001</p>
+        </form>
+      </dialog>
+    </div>
+
+    <script defer src="./app.js"></script>
+  </body>
+  </html>
